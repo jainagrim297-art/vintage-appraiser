@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+  # The Database (PostgreSQL)
+  db:
+    image: postgres:15-alpine
+    container_name: vintage_db
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=vintage_appraiser
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  # The FastAPI App
+  web:
+    build: .
+    container_name: vintage_api
+    volumes:
+      - .:/app
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      - DATABASE_URL=postgresql://postgres:postgres@db:5432/vintage_appraiser
+    depends_on:
+      - db
+
+volumes:
+  postgres_data:

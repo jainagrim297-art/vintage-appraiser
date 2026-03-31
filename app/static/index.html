@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vintage Appraiser</title>
+    <!-- Modern Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header>
+            <h1>Vintage Appraiser</h1>
+            <p>Upload or paste an image of a vintage clothing tag for instant AI analysis.</p>
+        </header>
+
+        <!-- Main Content -->
+        <main>
+            <!-- Dropzone -->
+            <div id="dropzone" class="dropzone">
+                <div class="dropzone-content">
+                    <svg class="upload-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
+                    <p class="primary-text">Drag & drop your image here</p>
+                    <p class="secondary-text">or <strong>Click to Browse</strong> / <strong>CTRL+V</strong> to Paste</p>
+                </div>
+                <input type="file" id="fileInput" accept="image/*" hidden>
+            </div>
+
+            <!-- Loading State -->
+            <div id="loading" class="loading-state hidden">
+                <div class="spinner"></div>
+                <p>Analyzing threads...</p>
+            </div>
+
+            <!-- Results Card -->
+            <div id="results" class="results-card glass-panel hidden">
+                <h2>Analysis Result</h2>
+                <div class="result-grid">
+                    
+                    <div class="image-preview">
+                        <img id="previewImage" src="" alt="Tag Preview">
+                    </div>
+                    
+                    <div class="result-details">
+                        <div class="detail-item">
+                            <span class="label">Predicted Brand</span>
+                            <span class="value highlight" id="resBrand">...</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="label">Confidence Score</span>
+                            <span class="value" id="resConfidence">...</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="label">Estimated Era</span>
+                            <span class="value highlight-alt" id="resEra">...</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="label">Estimated Price</span>
+                            <span class="value highlight" style="color: #58a6ff;" id="resPrice">...</span>
+                        </div>
+                    </div>
+                </div>
+                <button id="resetBtn" class="btn">Appraise Another</button>
+            </div>
+            
+            <!-- Error Message -->
+            <div id="errorBox" class="error-box hidden">
+                <p id="errorText">Something went wrong.</p>
+            </div>
+        </main>
+    </div>
+
+    <script src="/app.js"></script>
+</body>
+</html>

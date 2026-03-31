@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+
+# Virtual Environment
+.venv/
+venv/
+env/
+ENV/
+
+# Environment Variables
+.env
+.env.*
+
+# Logs / Testing
+*.log
+test_results.txt
+
+# Local Database & Scrape Data
+data/raw/
+*.sqlite3
+.db
